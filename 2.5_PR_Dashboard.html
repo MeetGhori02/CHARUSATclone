@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f5f7fa;
+        min-height: 100vh;
+    }
+
+    header {
+        width: 100%;
+        background-color: #004080;
+    }
+
+    nav {
+        background-color: #004080;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 12px 0;
+    }
+
+    nav a {
+        color: #fff;
+        text-decoration: none;
+        padding: 10px 15px;
+        font-weight: 500;
+        border-radius: 5px;
+        margin: 0 5px;
+        transition: background-color 0.3s, color 0.3s;
+    }
+
+    nav a:hover {
+        background-color: #fff;
+        color: #004080;
+    }
+
+    .container {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 30px auto;
+        max-width: 1100px;
+        gap: 24px;
+    }
+
+    .sidebar {
+        background-color: #003366;
+        color: white;
+        width: 220px;
+        min-width: 180px;
+        padding: 24px 18px;
+        border-radius: 12px;
+        box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.08);
+        height: fit-content;
+    }
+
+    .sidebar h2 {
+        font-size: 1.4em;
+        margin-bottom: 15px;
+        color: #fff;
+        border-bottom: 2px solid #6fb1fc;
+        padding-bottom: 5px;
+    }
+
+    .sidebar ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .sidebar li {
+        margin: 12px 0;
+    }
+
+    .sidebar a {
+        color: #fff;
+        text-decoration: none;
+        transition: color 0.3s;
+        font-size: 1em;
+        padding: 4px 0;
+        display: block;
+        border-radius: 4px;
+    }
+
+    .sidebar a:hover {
+        color: #6fb1fc;
+        background: rgba(255,255,255,0.08);
+    }
+
+    .main-content {
+        background-color: #fff;
+        padding: 32px 36px;
+        border-radius: 12px;
+        box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+        flex: 1 1 600px;
+        min-width: 280px;
+    }
+
+    .main-content h1 {
+        color: #004080;
+        margin-bottom: 15px;
+        font-size: 2em;
+        font-weight: bold;
+        text-align: left;
+    }
+
+    .main-content h2 {
+        color: #003366;
+        margin-bottom: 10px;
+        font-size: 1.3em;
+        font-weight: 600;
+    }
+
+    .main-content h3 {
+        color: #003366;
+        margin-top: 24px;
+        margin-bottom: 10px;
+        font-size: 1.1em;
+        font-weight: 600;
+    }
+
+    .main-content p {
+        margin-bottom: 18px;
+        color: #444;
+    }
+
+    .main-content ol,
+    .main-content ul {
+        margin-left: 24px;
+        margin-bottom: 18px;
+    }
+
+    .main-content li {
+        margin-bottom: 8px;
+        font-size: 1em;
+    }
+
+    .back-home {
+        display: block;
+        color: #fff;
+        margin: 32px auto 0 auto;
+        font-weight: 500;
+        transition: background-color 0.3s, color 0.3s;
+        padding: 10px 24px;
+        background-color: #2703de;
+        border-radius: 5px;
+        width: fit-content;
+        text-decoration: none;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .back-home:hover {
+        border: solid black;
+        background-color: #1a0270;
+    }
+
+    @media screen and (max-width: 900px) {
+        .container {
+            flex-direction: column;
+            gap: 0;
+            max-width: 98vw;
+        }
+        .sidebar {
+            width: 100%;
+            min-width: unset;
+            margin-bottom: 18px;
+        }
+        .main-content {
+            width: 100%;
+            min-width: unset;
+            padding: 18px 8vw;
+        }
+    }
+
+    @media screen and (max-width: 600px) {
+        nav {
+            flex-direction: column;
+            align-items: center;
+            padding: 8px 0;
+        }
+        nav a {
+            margin: 4px 0;
+            width: 90vw;
+            text-align: center;
+        }
+        .main-content {
+            padding: 12px 2vw;
+        }
+        .back-home {
+            width: 90vw;
+            padding: 10px 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="2.4_PR_Login.html">Login</a>
+            <a href="2.2_PR_About.html">About Us</a>
+            <a href="2.7_PR_Profile.html">My Profile</a>
+            <a href="2.6_PR_Events.html">Events</a>
+            <a href="2.3_PR_registration.html">Registration</a>
+            <a href="2.5_PR_Dashboard.html">Dashboard</a>
+            <a href="2.9_PR_AdminControl.html">Admin Control</a>
+            <a href="2.10_PR_Q&A.html">Q&A</a>
+            <a href="2.8_PR_Contact.html">Contact Us</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2>Menu</h2>
+            <ul>
+                <li><a href="#profile">My Profile</a></li>
+                <li><a href="#courses">My Courses</a></li>
+                <li><a href="#grades">Grades</a></li>
+                <li><a href="#attendance">Attendance</a></li>
+                <li><a href="#messages">Messages</a></li>
+                <li><a href="#settings">Settings</a></li>
+                <li><a href="#logout">Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <h1>Student Dashboard</h1>
+            <h2>Welcome, Charusat</h2>
+            <p>This is your dashboard. You can view your profile, courses, grades, and more.</p>
+
+            <h3>Quick Info</h3>
+            <ol>
+                <li><b>Student ID:</b> 24CE034</li>
+                <li><b>Department:</b> Computer Engineering</li>
+                <li><b>Semester:</b> 3</li>
+            </ol>
+
+            <h3>Recent Notifications</h3>
+            <ul>
+                <li>Assignment 3 for Data Structures due on 10th July.</li>
+                <li>Mid-Sem Exam schedule released.</li>
+                <li>Workshop on Web Development on 15th July.</li>
+            </ul>
+        </div>
+    </div>
+
+    <a href="1.1_PR_Index.html" class="back-home">&lt; Back to Home</a>
+</body>
+
+</html>

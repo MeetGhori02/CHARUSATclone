@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Portal</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        #HEAD {
+            text-align: center;
+            color: #0804f7;
+            margin: 20px 0;
+            height: 100%;
+            width: 100%;
+        }
+
+        nav {
+            background-color: #004080;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 12px 0;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 15px;
+            font-weight: 500;
+            transition: background-color 0.5s, color 0.5s;
+        }
+
+        nav a:hover {
+            background-color: #fff;
+            color: #004080;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        header {
+            background-color: #004080;
+            color: #0804f7;
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        header h1 {
+            font-size: 2px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+
+        main {
+            background-color: #2666a7;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        main h1 {
+            color: #dce1e6;
+            margin-bottom: 15px;
+            font-size: 2em;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background-color: rgb(187, 191, 225);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #004080;
+            margin-bottom: 30px;
+
+        }
+
+        h2 {
+            color: #2c3e50;
+            font-size: 20px;
+            margin-top: 20px;
+        }
+
+        p {
+            font-size: 16px;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .faq-q {
+            cursor: pointer;
+            background: #e3e8f7;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 18px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .faq-q:hover {
+            background: #c7d2f7;
+        }
+        .faq-a {
+            display: none;
+            margin: 0 0 10px 0;
+            padding: 10px 15px;
+            background: #f6f8fc;
+            border-left: 4px solid #004080;
+            border-radius: 0 6px 6px 0;
+        }
+        .faq-a.active {
+            display: block;
+        }
+
+        footer {
+            background-color: #004080;
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+            font-size: 0.9em;
+            margin-top: auto;
+        }
+
+        @media screen and (max-width:500px) {
+            nav a {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="2.4_PR_Login.html">Login</a>
+            <a href="2.2_PR_About.html">About Us</a>
+            <a href="2.7_PR_Profile.html">My Profile</a>
+            <a href="2.6_PR_Events.html">Events</a>
+            <a href="2.3_PR_registration.html">Registration</a>
+            <a href="2.5_PR_Dashboard.html">Dashboard</a>
+            <a href="2.9_PR_AdminControl.html">Admin Control</a>
+            <a href="2.10_PR_Q&A.html">Q&A</a>
+            <a href="2.8_PR_Contact.html">Contact Us</a>
+        </nav>
+    </header>
+    <h1 id="HEAD">&#128516; CHARUSAT Student Portal</h1>
+
+
+    <div class="container">
+
+    <h1>Charusat University - Frequently Asked Questions (FAQs)</h1>
+
+    <div class="faq-q">1. What is Charusat University?</div>
+    <div class="faq-a">Charotar University of Science and Technology (Charusat) is a private university located in Changa, Gujarat.</div>
+
+    <div class="faq-q">2. Where is Charusat University located?</div>
+    <div class="faq-a">Charusat is situated in Changa village, Anand district, Gujarat, India.</div>
+
+    <div class="faq-q">3. What courses are offered at Charusat?</div>
+    <div class="faq-a">The university offers programs in engineering, pharmacy, management, nursing, computer applications, and more.</div>
+
+    <div class="faq-q">4. How to apply for admission to Charusat?</div>
+    <div class="faq-a">Admissions are offered through the official university website and entrance exams like GUJCET and GATE (for PG courses).</div>
+
+    <div class="faq-q">5. Is there a hostel facility?</div>
+    <div class="faq-a">Yes, Charusat provides well-equipped hostel facilities for both boys and girls.</div>
+
+    <div class="faq-q">6. What about placements at Charusat?</div>
+    <div class="faq-a">The university has a strong placement cell and reputed companies regularly visit the campus for recruitment.</div>
+
+    <div class="faq-q">7. Is Charusat UGC approved?</div>
+    <div class="faq-a">Yes, Charusat is recognized by UGC and accredited by NAAC with an A+ grade.</div>
+
+    <div class="faq-q">8. How to contact Charusat?</div>
+    <div class="faq-a">You can visit the official website: <a href="https://www.charusat.ac.in" target="_blank">www.charusat.ac.in</a> or contact the university helpdesk for more information.</div>
+            or contact the university helpdesk for more information.
+        </p>
+
+
+        <footer>
+            &copy; 2025 CHARUSAT. All rights reserved.
+        </footer>
+</body>
+
+<script>
+    document.querySelectorAll('.faq-q').forEach(function(q, idx) {
+        q.addEventListener('click', function() {
+            var ans = q.nextElementSibling;
+            ans.classList.toggle('active');
+        });
+    });
+</script>
+</html>

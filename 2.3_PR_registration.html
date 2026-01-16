@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form with Password Strength</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            width: 100%;
+            background-color: #004080;
+            padding: 10px 0;
+            margin-bottom: 20px;
+        }
+
+        nav {
+            background-color: #004080;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 12px 0;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 15px;
+            font-weight: 500;
+            transition: background-color 0.5s, color 0.5s;
+        }
+
+        nav a:hover {
+            background-color: #fff;
+            color: #004080;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        span {
+            font-weight: 600;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+        }
+
+        form {
+            background-color: #fff;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+            width: 350px;
+            margin: auto;
+        }
+
+        fieldset {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 15px;
+            margin: auto;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="date"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #004080;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0066cc;
+        }
+
+        .back-home {
+            color: rgb(255, 252, 252);
+            margin: 20px auto;
+            font-weight: 500;
+            transition: background-color 0.3s, color 0.3s;
+            padding: 6px 10px;
+            background-color: #2703de;
+        }
+
+        .back-home:hover {
+            border: solid black;
+        }
+
+        #gender {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        #gender span {
+            margin-right: 10px;
+        }
+
+        #passmsg {
+            font-size: 13px;
+            display: block;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 500px) {
+            form {
+                margin: 30px 15px;
+                padding: 20px;
+            }
+
+            #gender {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="2.4_PR_Login.html">Login</a>
+            <a href="2.2_PR_About.html">About Us</a>
+            <a href="2.7_PR_Profile.html">My Profile</a>
+            <a href="2.6_PR_Events.html">Events</a>
+            <a href="2.3_PR_registration.html">Registration</a>
+            <a href="2.5_PR_Dashboard.html">Dashboard</a>
+            <a href="2.9_PR_AdminControl.html">Admin Control</a>
+            <a href="2.10_PR_Q&A.html">Q&A</a>
+            <a href="2.8_PR_Contact.html">Contact Us</a>
+        </nav>
+    </header>
+
+    <form id="regForm" autocomplete="off">
+        <fieldset>
+            <legend>Personal Details</legend>
+
+            <label for="firstName">First Name:</label>
+            <input type="text" id="firstName" name="firstName" placeholder="Enter First Name">
+            <span id="fnameError" class="error"></span>
+
+            <label for="secondName">Second Name:</label>
+            <input type="text" id="secondName" name="secondName" placeholder="Enter Second Name">
+
+            <div id="gender">
+                <span>Gender:</span>
+                <label for="male"><input type="radio" id="male" name="gender" value="Male"> Male</label>
+                <label for="female"><input type="radio" id="female" name="gender" value="Female"> Female</label>
+                <label for="other"><input type="radio" id="other" name="gender" value="Other"> Other</label>
+            </div>
+
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" name="dob">
+
+            <label for="id">Contact:</label>
+            <input type="text" id="firstnum" name="firstnum" placeholder="Enter Your Contact No.">
+            <span id="fnumError" class="error"></span>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="abc@gmail.com">
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password">
+            <span id="passmsg"></span>
+
+            <select name="car" id="car">
+                <option value="baleno">Baleno</option>
+            </select>
+
+            <center>
+                <button type="button" id="button">SUBMIT</button>
+            </center>
+        </fieldset>
+    </form>
+
+    <a href="1.1_PR_Index.html" class="back-home">&lt; Back to Home</a>
+
+    <script>
+        const password = document.getElementById("password");
+        const passmsg = document.getElementById("passmsg");
+
+        // ✅ Password strength checker
+        password.addEventListener("input", function () {
+            const passvalue = password.value;
+            const passlength = passvalue.length;
+
+            const str = /[A-Za-z].*[A-Za-z]/;
+            const num = /[0-9].*[0-9]/;
+            const schar = /[!@#$%^&*()_{}].*[!@#$%^&*()_{}]/;
+
+            if (passlength === 0) {
+                passmsg.textContent = "Password cannot be empty";
+                passmsg.style.color = "red";
+            } else if (!str.test(passvalue)) {
+                passmsg.textContent = "Password must contain at least two letters";
+                passmsg.style.color = "red";
+            } else if (!num.test(passvalue)) {
+                passmsg.textContent = "Password must contain at least two numbers";
+                passmsg.style.color = "red";
+            } else if (!schar.test(passvalue)) {
+                passmsg.textContent = "Password must contain at least two special characters";
+                passmsg.style.color = "red";
+            } else if (passlength < 6) {
+                passmsg.textContent = "Password too short (minimum 6 characters)";
+                passmsg.style.color = "orange";
+            } else {
+                passmsg.textContent = "Strong Password";
+                passmsg.style.color = "green";
+            }
+        });
+
+        // ✅ Registration validation (Name, Contact, Email)
+        document.getElementById("button").addEventListener("click", function (e) {
+            e.preventDefault();
+
+            var textname = document.getElementById("firstName");
+            var contact = document.getElementById("firstnum");
+            var email = document.getElementById("email");
+
+            var nameRegex = /^[A-Za-z]{1,9}$/;
+            var idRegex = /^[0-9]{10}$/;
+            var emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-z]{2,}$/;
+
+            // Reset error messages
+            document.getElementById("fnameError").innerHTML = "";
+            document.getElementById("fnumError").innerHTML = "";
+            if (!document.getElementById("emailError")) {
+                var emailError = document.createElement("span");
+                emailError.id = "emailError";
+                emailError.className = "error";
+                email.insertAdjacentElement("afterend", emailError);
+            } else {
+                document.getElementById("emailError").innerHTML = "";
+            }
+
+            var valid = true;
+
+            if (!nameRegex.test(textname.value)) {
+                document.getElementById("fnameError").innerHTML = "Please enter a valid name (1-9 letters)";
+                valid = false;
+            }
+
+            if (!idRegex.test(contact.value)) {
+                document.getElementById("fnumError").innerHTML = "Please enter a valid 10-digit contact number";
+                valid = false;
+            }
+
+            if (!emailRegex.test(email.value)) {
+                document.getElementById("emailError").innerHTML = "Please enter a valid email (e.g., abc@gmail.com)";
+                valid = false;
+            }
+
+            if (valid) {
+                alert("Registration is successfully done.");
+                document.getElementById("regForm").reset();
+                passmsg.textContent = "";
+                document.getElementById("emailError").innerHTML = "";
+            }
+        });
+    </script>
+
+</body>
+
+</html>
